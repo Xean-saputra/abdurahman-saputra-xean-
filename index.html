@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdurahman Saputra</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+    color:#222;
+    transition:0.3s;
+}
+.dark{
+    background:#111;
+    color:#eee;
+}
+header{
+    text-align:center;
+    padding:40px 20px;
+}
+header img{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #555;
+}
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+.lang button{
+    background:#ddd;
+}
+.dark .lang button{
+    background:#333;
+    color:#fff;
+}
+section{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+.dark .card{
+    background:#1e1e1e;
+}
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;
+}
+.gallery img{
+    width:100%;
+    border-radius:10px;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musik" src="piano.mp3" loop></audio>
+
+<header>
+<img src="foto1.jpg">
+<h1>Abdurahman Saputra</h1>
+
+<p class="i18n"
+data-id="Pelajar • Pianis • Kreator"
+data-en="Student • Pianist • Creator"
+data-sr="Učenik • Pijanista • Kreator">
+</p>
+
+<div class="lang">
+<button onclick="setLang('id')">🇮🇩 Indonesia</button>
+<button onclick="setLang('en')">🇬🇧 English</button>
+<button onclick="setLang('sr')">🇷🇸 Serbia</button>
+</div>
+
+<button onclick="toggleMusic()">🎵 Musik</button>
+<button onclick="toggleDark()">🌙 Dark</button>
+</header>
+
+<section>
+
+<div class="card">
+<h2 class="i18n"
+data-id="🎯 Cita-Cita"
+data-en="🎯 Dreams"
+data-sr="🎯 Snove">
+</h2>
+
+<p class="i18n"
+data-id="Cita-cita saya adalah menjadi pianis dan atlet bulu tangkis. Saya memilih piano karena musik membantu saya mengekspresikan perasaan dan melatih ketenangan. Sedangkan bulu tangkis saya pilih karena olahraga ini melatih fokus, kecepatan, dan disiplin."
+data-en="My dream is to become a pianist and a badminton athlete. I choose piano because music helps me express emotions and train calmness. I choose badminton because it builds focus, speed, and discipline."
+data-sr="Moj san je da postanem pijanista i badminton sportista. Izabrao sam klavir jer mi muzika pomaže da izrazim emocije i smirenost. Badminton biram jer razvija fokus, brzinu i disciplinu.">
+</p>
+</div>
+
+<div class="card">
+<h2 class="i18n"
+data-id="🎨 Hobi"
+data-en="🎨 Hobbies"
+data-sr="🎨 Hobiji">
+</h2>
+
+<p class="i18n"
+data-id="Hobi saya adalah fotografi, animasi, dan editing video. Saya suka fotografi karena bisa mengabadikan momen. Animasi dan editing video saya sukai karena saya bisa menuangkan ide kreatif menjadi karya visual."
+data-en="My hobbies are photography, animation, and video editing. I enjoy photography to capture moments. I love animation and video editing because I can turn creative ideas into visual works."
+data-sr="Moji hobiji su fotografija, animacija i video montaža. Volim fotografiju jer mogu da zabeležim trenutke. Animaciju i montažu volim jer ideje pretvaram u vizuelna dela.">
+</p>
+</div>
+
+<div class="card">
+<h2 class="i18n"
+data-id="🏫 Sekolah"
+data-en="🏫 School"
+data-sr="🏫 Škola">
+</h2>
+
+<p class="i18n"
+data-id="Saya bersekolah di MA Unggulan Amanatul Ummah 02. Sekolah ini membantu saya berkembang dalam ilmu pengetahuan, karakter, dan kedisiplinan."
+data-en="I study at MA Unggulan Amanatul Ummah 02. This school helps me grow in knowledge, character, and discipline."
+data-sr="Školujem se u MA Unggulan Amanatul Ummah 02. Ova škola mi pomaže da razvijem znanje, karakter i disciplinu.">
+</p>
+</div>
+
+<div class="card">
+<h2>📸 Galeri</h2>
+<div class="gallery">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+</div>
+</div>
+
+</section>
+
+<footer>
+© 2026 Abdurahman Saputra
+</footer>
+
+<script>
+const musik = document.getElementById("musik");
+let play = false;
+
+function toggleMusic(){
+    play ? musik.pause() : musik.play();
+    play = !play;
+}
+
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+
+function setLang(lang){
+    localStorage.setItem("lang", lang);
+    document.querySelectorAll(".i18n").forEach(el=>{
+        el.innerText = el.dataset[lang];
+    });
+}
+
+window.onload = ()=>{
+    setLang(localStorage.getItem("lang") || "id");
+};
+</script>
+
+</body>
+</html>
